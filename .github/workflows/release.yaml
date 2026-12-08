@@ -21,10 +21,10 @@ jobs:
         run: curl -fsSL https://bun.com/install | bash && echo "bun=/root/.bun/bin/bun" >> "$GITHUB_ENV"
 
       - name: install dependencies
-        run: $bun install
+        run: sudo $bun install
 
       - name: check bun
-        run: $bun run build
+        run: sudo $bun run build
 
       - name: zip the project
         run: zip release.zip build package.json node_modules
