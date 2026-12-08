@@ -1,6 +1,9 @@
 name: Release v1
 
 on:
+  push:
+    branches: 
+      - master
   workflow_dispatch:
 
 permissions:
@@ -23,7 +26,7 @@ jobs:
       - name: install dependencies
         run: bun install
 
-      - name: check bun
+      - name: build the project
         run: bun run build
 
       - name: zip the project
