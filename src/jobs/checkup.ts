@@ -1,0 +1,11 @@
+import { DEV_RECEPIENT, HOST_URI } from "../constants/env-names";
+import { sendMail } from "../mail/mail-service";
+
+export async function checkupAndMailOnFail(): Promise<void> {
+  var uri = process.env[HOST_URI];
+  if (!uri) throw Error("Url must be provided: did you forget to include it in env");
+
+  var res = await fetch(uri, { method: 'GET' });
+  if (!res.ok) return await sendMail([process.env[DEV_RECEPIENT] ?? ""], "Test mail doesnt work", "HELOU!");
+  console.log("Success");
+}
