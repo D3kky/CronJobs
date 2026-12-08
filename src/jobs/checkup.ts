@@ -6,5 +6,5 @@ export async function checkupAndMailOnFail(): Promise<void> {
   if (!uri) throw Error("Url must be provided: did you forget to include it in env");
 
   var res = await fetch(uri, { method: 'GET' });
-  if (!res.ok) return await sendMail([process.env[DEV_RECEPIENT] ?? ""], `Hancoffee returned status code ${ res.status }`, "Hancoffee api down");
+  if (!res.ok) return await sendMail([process.env[DEV_RECEPIENT] ?? ""], "Hancoffee api down", `Hancoffee api returned with status: ${ res.status }`);
 }

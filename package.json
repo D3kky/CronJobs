@@ -2,7 +2,8 @@
   "devDependencies": {
     "@types/node": "^22.10.1",
     "jest": "^29.7.0",
-    "typescript": "^5.7.2"
+    "typescript": "^5.7.2",
+    "vitest": "^5.1.2"
   },
   "name": "cronjobs",
   "version": "0.0.1",
@@ -10,7 +11,8 @@
   "main": "build/main.js",
   "scripts": {
     "build": "tsc",
-    "run": "tsc && node ./build/main.js"
+    "run": "tsc && node ./build/main.js",
+    "test": "npx vitest"
   },
   "author": "Dejan Aksovic",
   "license": "ISC",
