@@ -1,5 +1,5 @@
 import nodemailer from "nodemailer";
-import { GOOGLE_PASSWORD, GOOGLE_USER } from "../constants/env-names";
+import { GOOGLE_PASSWORD, GOOGLE_USER } from "../constants/env-names.js";
 
 var transporter = nodemailer.createTransport({
   host: "smtp.gmail.com",

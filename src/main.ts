@@ -2,7 +2,7 @@ import dotenv from "dotenv";
 dotenv.config();
 
 import { Command } from "commander";
-import { checkupAndMailOnFail } from "./jobs/checkup";
+import { checkupAndMailOnFail } from "./jobs/checkup.js";
 
 const program = new Command();
 

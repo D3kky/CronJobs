@@ -1,5 +1,5 @@
-import { DEV_RECEPIENT, HOST_URI } from "../constants/env-names";
-import { sendMail } from "../mail/mail-service";
+import { DEV_RECEPIENT, HOST_URI } from "../constants/env-names.js";
+import { sendMail } from "../mail/mail-service.js";
 
 export async function checkupAndMailOnFail(): Promise<void> {
   var uri = process.env[HOST_URI];
