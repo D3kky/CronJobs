@@ -1,8 +1,8 @@
 export const HOST_URI:string = "HOST_URI"; 
 
 
-export const MAIL_USER = "GOOGLE_USER";
-export const MAIL_PASSWORD = "GOOGLE_PASSWORD";
+export const MAIL_USER = "MAIL_USER";
+export const MAIL_PASSWORD = "MAIL_PASSWORD";
 export const DEV_RECEPIENT = "DEV_RECEPIENT";
 
 export const MAIL_HOST = "MAIL_HOST";
