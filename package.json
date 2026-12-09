@@ -5,6 +5,7 @@
     "typescript": "^5.7.2",
     "vitest": "^5.1.2"
   },
+  "type": "module",
   "name": "cronjobs",
   "version": "0.0.1",
   "description": "Cron jobs for qr app",
