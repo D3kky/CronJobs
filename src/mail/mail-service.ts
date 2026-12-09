@@ -1,24 +1,26 @@
 import nodemailer, { Mail, SMTPSentMessageInfo, SMTPTransportOptions } from "nodemailer";
-import { GOOGLE_PASSWORD, GOOGLE_USER } from "../constants/env-names.js";
+import { MAIL_PASSWORD, MAIL_USER, MAIL_PORT, MAIL_HOST } from "../constants/env-names.js";
 
 let transporter: Mail<SMTPSentMessageInfo, SMTPTransportOptions> | null = null;
 
 export async function sendMail(to: string[], subject: string, content: string) {
 
+  console.log(process.env[MAIL_PASSWORD]);
+
   if (!transporter) {
     transporter = nodemailer.createTransport({
-      host: "smtp.gmail.com",
-      port: 587,
-      secure: false,
+      host: process.env[MAIL_HOST],
+      port: process.env[MAIL_PORT],
+      secure: true,
       auth: {
-        user: process.env[GOOGLE_USER],
-        pass: process.env[GOOGLE_PASSWORD]
+        user: process.env[MAIL_USER],
+        pass: process.env[MAIL_PASSWORD]
       }
     })
   }
 
   await transporter.sendMail({
-    from: process.env[GOOGLE_USER],
+    from: process.env[MAIL_USER],
     to,
     subject,
     text: content
