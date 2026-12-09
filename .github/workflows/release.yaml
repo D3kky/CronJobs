@@ -33,8 +33,7 @@ jobs:
         run: cat ./build/main.js
 
       - name: zip the project
-        run: zip release.zip build package.json node_modules
-
+        run: zip release.zip build package.json
       - name: create or update a release
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
