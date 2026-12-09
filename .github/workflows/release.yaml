@@ -29,6 +29,9 @@ jobs:
       - name: build the project
         run: bun run build
 
+      - name: verify release
+        run: cat ./build/main.js
+
       - name: zip the project
         run: zip release.zip build package.json node_modules
 
